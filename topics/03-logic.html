@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Алгебра логики — ЕНТ Информатика</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">ЕНТ <span>Информатика</span></a>
+    <div class="spacer"></div>
+    <button class="menu-btn" aria-label="Меню">☰</button>
+  </header>
+
+  <nav class="sidebar">
+    <a href="../index.html">Главная</a>
+    <div class="nav-title">Разделы</div>
+    <a href="01-information.html">1. Информация и кодирование</a>
+    <a href="02-number-systems.html">2. Системы счисления</a>
+    <a href="03-logic.html" class="active">3. Алгебра логики</a>
+    <a href="04-architecture.html">4. Архитектура ПК</a>
+    <a href="05-networks.html">5. Компьютерные сети</a>
+    <a href="06-databases.html">6. Базы данных и SQL</a>
+    <a href="07-spreadsheets.html">7. Электронные таблицы</a>
+    <a href="08-python.html">8. Программирование Python</a>
+    <a href="09-web.html">9. Веб: HTML и CSS</a>
+    <a href="10-ai-economy.html">10. ИИ и цифровая экономика</a>
+  </nav>
+
+  <main class="content">
+    <h1>Алгебра логики</h1>
+    <p class="lead">Логические операции, таблицы истинности, законы, схемы и упрощение выражений — полный набор для ЕНТ.</p>
+
+    <h2>1. Высказывания</h2>
+    <p><strong>Высказывание</strong> — утверждение, которое можно оценить как истинное (1) или ложное (0). Логические переменные обозначают A, B, C, X, Y, Z.</p>
+
+    <h2>2. Логические операции</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Операция</th><th>Обозначения</th><th>Истинна, когда…</th></tr></thead>
+        <tbody>
+          <tr><td>НЕ (инверсия)</td><td>¬A, Ā, NOT</td><td>A = 0</td></tr>
+          <tr><td>И (конъюнкция)</td><td>A ∧ B, A·B, AND</td><td>оба A и B = 1</td></tr>
+          <tr><td>ИЛИ (дизъюнкция)</td><td>A ∨ B, A+B, OR</td><td>хотя бы одно = 1</td></tr>
+          <tr><td>Исключающее ИЛИ</td><td>A ⊕ B, XOR</td><td>A и B разные</td></tr>
+          <tr><td>Импликация</td><td>A → B</td><td>ложна только при A=1, B=0</td></tr>
+          <tr><td>Эквивалентность</td><td>A ↔ B</td><td>A и B равны</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>3. Таблицы истинности</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>A</th><th>B</th><th>¬A</th><th>A∧B</th><th>A∨B</th><th>A⊕B</th><th>A→B</th><th>A↔B</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+          <tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+          <tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+          <tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>4. Приоритет операций</h2>
+    <p>Сначала <strong>НЕ</strong>, затем <strong>И</strong>, затем <strong>ИЛИ / XOR</strong>, затем <strong>импликация</strong>, затем <strong>эквивалентность</strong>. Скобки меняют порядок.</p>
+    <p>Пример: ¬A ∨ B означает (¬A) ∨ B, а не ¬(A ∨ B).</p>
+
+    <h2>5. Законы логики</h2>
+    <ul>
+      <li><strong>Двойное отрицание:</strong> ¬¬A = A.</li>
+      <li><strong>Законы де Моргана:</strong> ¬(A ∧ B) = ¬A ∨ ¬B; ¬(A ∨ B) = ¬A ∧ ¬B.</li>
+      <li><strong>Исключённое третье:</strong> A ∨ ¬A = 1; A ∧ ¬A = 0.</li>
+      <li><strong>Идемпотентность:</strong> A ∨ A = A; A ∧ A = A.</li>
+      <li><strong>Поглощение:</strong> A ∨ (A ∧ B) = A; A ∧ (A ∨ B) = A.</li>
+      <li><strong>Дистрибутивность:</strong> A ∧ (B ∨ C) = (A ∧ B) ∨ (A ∧ C); A ∨ (B ∧ C) = (A ∨ B) ∧ (A ∨ C).</li>
+    </ul>
+
+    <h2>6. Таблица истинности для выражения</h2>
+    <p>Построим для <strong>¬A ∧ B</strong>:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>A</th><th>B</th><th>¬A</th><th>¬A ∧ B</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+          <tr><td>0</td><td>1</td><td>1</td><td><strong>1</strong></td></tr>
+          <tr><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Выражение истинно только при A=0, B=1.</p>
+
+    <h2>7. Логические схемы</h2>
+    <p>Схема из вентилей переводится в выражение:</p>
+    <ul>
+      <li>вентиль <strong>НЕ</strong> (NOT) — инверсия;</li>
+      <li>вентиль <strong>И</strong> (AND) — конъюнкция;</li>
+      <li>вентиль <strong>ИЛИ</strong> (OR) — дизъюнкция.</li>
+    </ul>
+    <p>Пример: два входа A и B идут в AND, выход пропущен через NOT → <strong>¬(A ∧ B)</strong> (элемент НЕ-И, NAND).</p>
+
+    <h2>8. Вычисление и упрощение</h2>
+    <p><strong>Вычисление:</strong> (X ∨ Y) ∧ ¬Z при X=1, Y=0, Z=1 → (1) ∧ 0 = <strong>0</strong>.</p>
+    <p><strong>Упрощение:</strong> A ∧ (A ∨ B) = A (поглощение). ¬(¬A ∨ B) = A ∧ ¬B (де Морган).</p>
+
+    <h2>9. Ловушки</h2>
+    <div class="warn">
+      <ul>
+        <li>Импликация A→B <strong>ложна только</strong> при A=1, B=0. Во всех остальных случаях истинна.</li>
+        <li>XOR истинно, когда значения <strong>разные</strong>, а не когда оба 1.</li>
+        <li>Не забывай про приоритет: ¬A∧B — это (¬A)∧B.</li>
+        <li>При де Моргане знак операции меняется: ∧ → ∨, ∨ → ∧.</li>
+      </ul>
+    </div>
+
+    <h2>Мини-тест (12 вопросов)</h2>
+    <div class="quiz">
+      <div class="q" data-correct="1">
+        <p class="qtext">1. Чему равно НЕ 1?</p>
+        <div class="opts">
+          <button data-opt>1</button>
+          <button data-opt>0</button>
+          <button data-opt>2</button>
+          <button data-opt>не определено</button>
+        </div>
+        <div class="explain" hidden>Инверсия меняет 1 на 0.</div>
+      </div>
+
+      <div class="q" data-correct="0">
+        <p class="qtext">2. Чему равно 1 И 0?</p>
+        <div class="opts">
+          <button data-opt>0</button>
+          <button data-opt>1</button>
+          <button data-opt>2</button>
+          <button data-opt>не определено</button>
+        </div>
+        <div class="explain" hidden>AND истинно только когда оба операнда 1.</div>
+      </div>
+
+      <div class="q" data-correct="2">
+        <p class="qtext">3. Чему равно 1 ИЛИ 0?</p>
+        <div class="opts">
+          <button data-opt>0</button>
+          <button data-opt>2</button>
+          <button data-opt>1</button>
+          <button data-opt>не определено</button>
+        </div>
+        <div class="explain" hidden>OR истинно, если хотя бы один операнд 1.</div>
+      </div>
+
+      <div class="q" data-correct="1">
+        <p class="qtext">4. Чему равно 1 XOR 1?</p>
+        <div class="opts">
+          <button data-opt>1</button>
+          <button data-opt>0</button>
+          <button data-opt>2</button>
+          <button data-opt>не определено</button>
+        </div>
+        <div class="explain" hidden>XOR истинно только при разных значениях.</div>
+      </div>
+
+      <div class="q" data-correct="2">
+        <p class="qtext">5. Когда импликация A→B ложна?</p>
+        <div class="opts">
+          <button data-opt>A=0, B=0</button>
+          <button data-opt>A=0, B=1</button>
+          <button data-opt>A=1, B=0</button>
+          <button data-opt>A=1, B=1</button>
+        </div>
+        <div class="explain" hidden>Импликация ложна только при A=1 и B=0.</div>
+      </div>
+
+      <div class="q" data-correct="3">
+        <p class="qtext">6. По закону де Моргана ¬(A ∧ B) равно…</p>
+        <div class="opts">
+          <button data-opt>¬A ∧ ¬B</button>
+          <button data-opt>A ∨ B</button>
+          <button data-opt>¬A ∧ B</button>
+          <button data-opt>¬A ∨ ¬B</button>
+        </div>
+        <div class="explain" hidden>¬(A∧B) = ¬A ∨ ¬B.</div>
+      </div>
+
+      <div class="q" data-correct="1">
+        <p class="qtext">7. Чему равно A ∨ ¬A?</p>
+        <div class="opts">
+          <button data-opt>0</button>
+          <button data-opt>1</button>
+          <button data-opt>A</button>
+          <button data-opt>¬A</button>
+        </div>
+        <div class="explain" hidden>Закон исключённого третьего: всегда 1.</div>
+      </div>
+
+      <div class="q" data-correct="2">
+        <p class="qtext">8. При каких A и B истинно ¬A ∧ B?</p>
+        <div class="opts">
+          <button data-opt>A=0, B=0</button>
+          <button data-opt>A=1, B=0</button>
+          <button data-opt>A=0, B=1</button>
+          <button data-opt>A=1, B=1</button>
+        </div>
+        <div class="explain" hidden>Нужно ¬A=1 (A=0) и B=1.</div>
+      </div>
+
+      <div class="q" data-correct="0">
+        <p class="qtext">9. Как читается ¬A ∨ B по приоритету?</p>
+        <div class="opts">
+          <button data-opt>(¬A) ∨ B</button>
+          <button data-opt>¬(A ∨ B)</button>
+          <button data-opt>¬(A ∧ B)</button>
+          <button data-opt>A ∨ (¬B)</button>
+        </div>
+        <div class="explain" hidden>НЕ выполняется раньше ИЛИ.</div>
+      </div>
+
+      <div class="q" data-correct="1">
+        <p class="qtext">10. Выход элемента AND пропущен через NOT. Какое выражение?</p>
+        <div class="opts">
+          <button data-opt>A ∨ B</button>
+          <button data-opt>¬(A ∧ B)</button>
+          <button data-opt>A ∧ B</button>
+          <button data-opt>¬A ∧ ¬B</button>
+        </div>
+        <div class="explain" hidden>Это элемент НЕ-И (NAND): ¬(A∧B).</div>
+      </div>
+
+      <div class="q" data-correct="2">
+        <p class="qtext">11. Вычислите (X ∨ Y) ∧ ¬Z при X=1, Y=0, Z=1.</p>
+        <div class="opts">
+          <button data-opt>1</button>
+          <button data-opt>2</button>
+          <button data-opt>0</button>
+          <button data-opt>не определено</button>
+        </div>
+        <div class="explain" hidden>(1∨0)=1; ¬1=0; 1∧0=0.</div>
+      </div>
+
+      <div class="q" data-correct="3">
+        <p class="qtext">12. Упростите A ∧ (A ∨ B).</p>
+        <div class="opts">
+          <button data-opt>B</button>
+          <button data-opt>A ∨ B</button>
+          <button data-opt>A ∧ B</button>
+          <button data-opt>A</button>
+        </div>
+        <div class="explain" hidden>Закон поглощения: A ∧ (A ∨ B) = A.</div>
+      </div>
+    </div>
+
+    <div class="pager">
+      <a href="02-number-systems.html">← Системы счисления</a>
+      <a href="04-architecture.html">Архитектура ПК →</a>
+    </div>
+  </main>
+
+  <footer class="site">Учебные материалы для подготовки к ЕНТ по информатике.</footer>
+  <script src="../app.js"></script>
+</body>
+</html>

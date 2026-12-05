@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Информация и кодирование — ЕНТ Информатика</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">ЕНТ <span>Информатика</span></a>
+    <div class="spacer"></div>
+    <button class="menu-btn" aria-label="Меню">☰</button>
+  </header>
+
+  <nav class="sidebar">
+    <a href="../index.html">Главная</a>
+    <div class="nav-title">Разделы</div>
+    <a href="01-information.html" class="active">1. Информация и кодирование</a>
+    <a href="02-number-systems.html">2. Системы счисления</a>
+    <a href="03-logic.html">3. Алгебра логики</a>
+    <a href="04-architecture.html">4. Архитектура ПК</a>
+    <a href="05-networks.html">5. Компьютерные сети</a>
+    <a href="06-databases.html">6. Базы данных и SQL</a>
+    <a href="07-spreadsheets.html">7. Электронные таблицы</a>
+    <a href="08-python.html">8. Программирование Python</a>
+    <a href="09-web.html">9. Веб: HTML и CSS</a>
+    <a href="10-ai-economy.html">10. ИИ и цифровая экономика</a>
+  </nav>
+
+  <main class="content">
+    <h1>Информация и кодирование</h1>
+    <p class="lead">Полный разбор: единицы информации, формула Хартли, мощность алфавита, объём текста, кодировки и все типы задач.</p>
+
+    <h2>1. Бит и байт</h2>
+    <p><strong>Бит</strong> — минимальная единица информации, принимает значение 0 или 1. <strong>Байт</strong> = 8 бит. Один байт кодирует один символ в кодировке ASCII.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Единица</th><th>В байтах</th><th>Через степень</th></tr></thead>
+        <tbody>
+          <tr><td>1 байт</td><td>8 бит</td><td>2³ бит</td></tr>
+          <tr><td>1 Кбайт (КБ)</td><td>1024 байт</td><td>2¹⁰ байт</td></tr>
+          <tr><td>1 Мбайт (МБ)</td><td>1024 Кбайт = 1 048 576 байт</td><td>2²⁰ байт</td></tr>
+          <tr><td>1 Гбайт (ГБ)</td><td>1024 Мбайт</td><td>2³⁰ байт</td></tr>
+          <tr><td>1 Тбайт (ТБ)</td><td>1024 Гбайт</td><td>2⁴⁰ байт</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tip">В заданиях ЕНТ 1 Кбайт = 1024 байт, а не 1000. Это главный источник ошибок.</div>
+    <p>Пример: 5 Тб = 5 · 1024 Гбайт = <strong>5120 Гбайт</strong> = 5 · 2⁴⁰ байт.</p>
+
+    <h2>2. Формула Хартли</h2>
+    <p>Если событие имеет <em>N</em> равновероятных исходов, информация об одном исходе:</p>
+    <div class="formula">N = 2<sup>i</sup>&nbsp;&nbsp;⇔&nbsp;&nbsp;i = log₂N</div>
+    <ul>
+      <li>Монета: N=2 → i=1 бит.</li>
+      <li>Кубик: N=6 → i=log₂6 ≈ 2,58 бит.</li>
+      <li>Оценка 1–4: N=4 → i=2 бита.</li>
+      <li>Оценка 1–8: N=8 → i=3 бита.</li>
+    </ul>
+
+    <h2>3. Мощность алфавита</h2>
+    <p><strong>Мощность алфавита (N)</strong> — число различных символов. Если все символы равновероятны, на один символ нужно <em>i = log₂N</em> бит.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Мощность N</th><th>Бит на символ i</th><th>Пример</th></tr></thead>
+        <tbody>
+          <tr><td>2</td><td>1</td><td>двоичный алфавит</td></tr>
+          <tr><td>4</td><td>2</td><td>4 сигнала</td></tr>
+          <tr><td>8</td><td>3</td><td>8 символов</td></tr>
+          <tr><td>16</td><td>4</td><td>16-ричные цифры</td></tr>
+          <tr><td>32</td><td>5</td><td>32 символа</td></tr>
+          <tr><td>64</td><td>6</td><td>—</td></tr>
+          <tr><td>128</td><td>7</td><td>ASCII</td></tr>
+          <tr><td>256</td><td>8</td><td>1 байт</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Обратная задача: если алфавит 32 символа, то i = 5 бит, а объём сообщения из 140 символов: 140 · 5 = 700 бит = 87,5 байт.</p>
+
+    <h2>4. Объём текста</h2>
+    <div class="formula">I = K · i</div>
+    <p><em>K</em> — количество символов, <em>i</em> — бит на один символ. Если i = 8 бит, то I = K байт.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Кодировка</th><th>Бит на символ</th><th>Байт на символ</th></tr></thead>
+        <tbody>
+          <tr><td>ASCII</td><td>8</td><td>1</td></tr>
+          <tr><td>UNICODE</td><td>16</td><td>2</td></tr>
+          <tr><td>UTF-8</td><td>8–32 (переменная)</td><td>1–4</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Типовые задачи</h3>
+    <p><strong>Журнал:</strong> 12 страниц × 50 строк × 70 символов = 42 000 символов. При 1 байте на символ I = 42 000 байт = 41,015625 Кбайт.</p>
+    <p><strong>Дневник:</strong> 128 страниц × 10 строк × 25 символов = 32 000 символов = 32 000 байт = 31,25 Кбайт.</p>
+    <p><strong>Файл 15 Кбайт, 15360 символов:</strong> 15 Кбайт = 15 · 1024 = 15360 байт. На символ 1 байт = 8 бит, значит мощность алфавита N = 2⁸ = 256.</p>
+    <p><strong>512 символов, алфавит 16:</strong> i = 4 бита, I = 512 · 4 = 2048 бит = 256 байт = 0,25 Кбайт.</p>
+
+    <h2>5. Кодирование текста</h2>
+    <ul>
+      <li><strong>ASCII</strong> — 1 байт на символ, 256 кодов.</li>
+      <li><strong>UNICODE</strong> — обычно 2 байта (16 бит) на символ, поддерживает все языки.</li>
+      <li><strong>UTF-8</strong> — переменная длина: латиница 1 байт, кириллица 2 байта, иероглифы до 4 байт.</li>
+    </ul>
+
+    <h2>6. Ловушки</h2>
+    <div class="warn">
+      <ul>
+        <li>Не путай <strong>биты</strong> и <strong>байты</strong>: 1 байт = 8 бит. Если ответ в битах — не дели на 8 зря.</li>
+        <li><strong>Мощность алфавита</strong> — это N (число символов), а <strong>объём</strong> — это I (сколько всего бит/байт).</li>
+        <li>При переводе Кбайт → байт <strong>умножай</strong> на 1024; байт → Кбайт <strong>дели</strong> на 1024.</li>
+        <li>В заданиях может быть <strong>несколько правильных ответов</strong> (например, «42 000 байт» и «41,015625 Кбайт»).</li>
+      </ul>
+    </div>
+
+    <h2>Мини-тест (12 вопросов)</h2>
+    <div class="quiz">
+      <div class="q" data-correct="3">
+        <p class="qtext">1. Укажите формулу Хартли.</p>
+        <div class="opts">
+          <button data-opt>i = n · 1</button>
+          <button data-opt>v = s / t</button>
+          <button data-opt>N = n!</button>
+          <button data-opt>N = 2<sup>i</sup></button>
+        </div>
+        <div class="explain" hidden>Формула Хартли: N = 2^i, откуда i = log₂N.</div>
+      </div>
+
+      <div class="q" data-correct="1">
+        <p class="qtext">2. Сколько бит в одном байте?</p>
+        <div class="opts">
+          <button data-opt>4</button>
+          <button data-opt>8</button>
+          <button data-opt>16</button>
+          <button data-opt>1024</button>
+        </div>
+        <div class="explain" hidden>1 байт = 8 бит.</div>
+      </div>
+
+      <div class="q" data-correct="2">
+        <p class="qtext">3. Чему равен 1 Кбайт?</p>
+        <div class="opts">
+          <button data-opt>1000 бит</button>
+          <button data-opt>1000 байт</button>
+          <button data-opt>1024 байт</button>
+          <button data-opt>1024 бит</button>
+        </div>
+        <div class="explain" hidden>1 Кбайт = 2¹⁰ байт = 1024 байта.</div>
+      </div>
+
+      <div class="q" data-correct="2">
+        <p class="qtext">4. В UNICODE на символ отводится 16 бит. Сколько это байт?</p>
+        <div class="opts">
+          <button data-opt>1</button>
+          <button data-opt>4</button>
+          <button data-opt>2</button>
+          <button data-opt>8</button>
+        </div>
+        <div class="explain" hidden>16 бит / 8 = 2 байта.</div>
+      </div>
+
+      <div class="q" data-correct="2">
+        <p class="qtext">5. Сколько бит нужно на один символ при мощности алфавита 32?</p>
+        <div class="opts">
+          <button data-opt>4</button>
+          <button data-opt>8</button>
+          <button data-opt>5</button>
+          <button data-opt>16</button>
+        </div>
+        <div class="explain" hidden>i = log₂32 = 5 бит.</div>
+      </div>
+
+      <div class="q" data-correct="3">
+        <p class="qtext">6. При мощности алфавита 256 на символ приходится…</p>
+        <div class="opts">
+          <button data-opt>4 бита</button>
+          <button data-opt>5 бит</button>
+          <button data-opt>16 бит</button>
+          <button data-opt>8 бит</button>
+        </div>
+        <div class="explain" hidden>log₂256 = 8 бит = 1 байт.</div>
+      </div>
+
+      <div class="q" data-correct="2">
+        <p class="qtext">7. Сообщение 512 символов, алфавит 16. Каков объём?</p>
+        <div class="opts">
+          <button data-opt>512 бит</button>
+          <button data-opt>2048 байт</button>
+          <button data-opt>0,25 Кбайт</button>
+          <button data-opt>4 Кбайт</button>
+        </div>
+        <div class="explain" hidden>i=4 бита; 512·4=2048 бит=256 байт=0,25 Кбайт.</div>
+      </div>
+
+      <div class="q" data-correct="1">
+        <p class="qtext">8. 2 Кбайт — это…</p>
+        <div class="opts">
+          <button data-opt>2000 байт</button>
+          <button data-opt>2048 байт</button>
+          <button data-opt>2048 бит</button>
+          <button data-opt>16 384 байт</button>
+        </div>
+        <div class="explain" hidden>2 · 1024 = 2048 байт.</div>
+      </div>
+
+      <div class="q" data-correct="0">
+        <p class="qtext">9. 5 Тб — это…</p>
+        <div class="opts">
+          <button data-opt>5120 Гбайт</button>
+          <button data-opt>5000 Гбайт</button>
+          <button data-opt>5120 Мбайт</button>
+          <button data-opt>500 Гбайт</button>
+        </div>
+        <div class="explain" hidden>5 · 1024 = 5120 Гбайт = 5·2⁴⁰ байт.</div>
+      </div>
+
+      <div class="q" data-correct="2">
+        <p class="qtext">10. Журнал: 12 страниц × 50 строк × 70 символов, 1 байт на символ. Объём?</p>
+        <div class="opts">
+          <button data-opt>4200 байт</button>
+          <button data-opt>42 000 бит</button>
+          <button data-opt>42 000 байт</button>
+          <button data-opt>420 Кбайт</button>
+        </div>
+        <div class="explain" hidden>12·50·70 = 42 000 символов = 42 000 байт.</div>
+      </div>
+
+      <div class="q" data-correct="1">
+        <p class="qtext">11. Сообщение 140 символов, алфавит 32. Объём?</p>
+        <div class="opts">
+          <button data-opt>700 байт</button>
+          <button data-opt>700 бит</button>
+          <button data-opt>140 бит</button>
+          <button data-opt>87,5 Кбайт</button>
+        </div>
+        <div class="explain" hidden>i=5 бит; 140·5=700 бит = 87,5 байт.</div>
+      </div>
+
+      <div class="q" data-correct="3">
+        <p class="qtext">12. Файл 15 Кбайт содержит 15360 символов. Какова мощность алфавита?</p>
+        <div class="opts">
+          <button data-opt>16</button>
+          <button data-opt>32</button>
+          <button data-opt>128</button>
+          <button data-opt>256</button>
+        </div>
+        <div class="explain" hidden>15 Кбайт=15360 байт; 1 байт=8 бит; N=2⁸=256.</div>
+      </div>
+    </div>
+
+    <div class="pager">
+      <a href="../index.html">← Главная</a>
+      <a href="02-number-systems.html">Системы счисления →</a>
+    </div>
+  </main>
+
+  <footer class="site">Учебные материалы для подготовки к ЕНТ по информатике.</footer>
+  <script src="../app.js"></script>
+</body>
+</html>

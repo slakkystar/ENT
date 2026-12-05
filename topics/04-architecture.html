@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Архитектура ПК — ЕНТ Информатика</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">ЕНТ <span>Информатика</span></a>
+    <div class="spacer"></div>
+    <button class="menu-btn" aria-label="Меню">☰</button>
+  </header>
+
+  <nav class="sidebar">
+    <a href="../index.html">Главная</a>
+    <div class="nav-title">Разделы</div>
+    <a href="01-information.html">1. Информация и кодирование</a>
+    <a href="02-number-systems.html">2. Системы счисления</a>
+    <a href="03-logic.html">3. Алгебра логики</a>
+    <a href="04-architecture.html" class="active">4. Архитектура ПК</a>
+    <a href="05-networks.html">5. Компьютерные сети</a>
+    <a href="06-databases.html">6. Базы данных и SQL</a>
+    <a href="07-spreadsheets.html">7. Электронные таблицы</a>
+    <a href="08-python.html">8. Программирование Python</a>
+    <a href="09-web.html">9. Веб: HTML и CSS</a>
+    <a href="10-ai-economy.html">10. ИИ и цифровая экономика</a>
+  </nav>
+
+  <main class="content">
+    <h1>Архитектура ПК</h1>
+    <p class="lead">Принципы фон Неймана, процессор, виды памяти, устройства и классификация программного обеспечения.</p>
+
+    <h2>1. Принципы фон Неймана</h2>
+    <ul>
+      <li><strong>Двоичное кодирование</strong> — все данные хранятся в двоичном виде.</li>
+      <li><strong>Программное управление</strong> — программа состоит из команд, выполняемых последовательно.</li>
+      <li><strong>Однородность памяти</strong> — команды и данные хранятся в одной памяти.</li>
+      <li><strong>Адресность</strong> — каждая ячейка памяти имеет адрес.</li>
+    </ul>
+
+    <h2>2. Процессор (CPU)</h2>
+    <p>Центральный процессор состоит из:</p>
+    <ul>
+      <li><strong>АЛУ</strong> — арифметико-логическое устройство, выполняет арифметические и логические операции.</li>
+      <li><strong>УУ</strong> — устройство управления, координирует работу всех блоков.</li>
+      <li><strong>Регистры</strong> — сверхбыстрая внутренняя память процессора.</li>
+      <li><strong>Кэш</strong> — быстрая буферная память между процессором и ОЗУ.</li>
+    </ul>
+    <p><strong>Тактовая частота</strong> (ГГц) — число тактов в секунду. <strong>Разрядность</strong> — сколько бит процессор обрабатывает за один такт.</p>
+
+    <h2>3. Память</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Вид памяти</th><th>Энергозависимость</th><th>Назначение</th></tr></thead>
+        <tbody>
+          <tr><td>ОЗУ (RAM)</td><td>энергозависимая</td><td>текущие данные и программы</td></tr>
+          <tr><td>ПЗУ (ROM)</td><td>энергонезависимая</td><td>программы загрузки, BIOS</td></tr>
+          <tr><td>Кэш</td><td>энергозависимая</td><td>буфер между CPU и ОЗУ</td></tr>
+          <tr><td>VRAM</td><td>энергозависимая</td><td>видеопамять для изображения</td></tr>
+          <tr><td>CMOS</td><td>энергонезависимая (батарейка)</td><td>настройки компьютера</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Внутренняя память</strong> — ОЗУ, ПЗУ, кэш, регистры. <strong>Внешняя память</strong> — HDD, SSD, флеш-карты, оптические диски (долговременное хранение).</p>
+    <ul>
+      <li><strong>HDD</strong> — жёсткий диск на магнитных пластинах.</li>
+      <li><strong>SSD</strong> — твердотельный накопитель на флеш-памяти, быстрее HDD.</li>
+      <li><strong>Флеш-память</strong> — энергонезависимая, компактная.</li>
+    </ul>
+
+    <h2>4. Устройства (периферия)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Группа</th><th>Примеры</th></tr></thead>
+        <tbody>
+          <tr><td>Ввода</td><td>клавиатура, мышь, сканер, микрофон, камера</td></tr>
+          <tr><td>Вывода</td><td>монитор, принтер, колонки, проектор</td></tr>
+          <tr><td>Хранения</td><td>HDD, SSD, флешка, внешний диск</td></tr>
+          <tr><td>Обмена</td><td>модем, сетевая карта</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Материнская плата</strong> объединяет компоненты. <strong>Шина</strong> — канал передачи данных между устройствами (шины данных, адреса, управления).</p>
+
+    <h2>5. Классификация ПО</h2>
+    <ul>
+      <li><strong>Системное</strong> — операционная система, драйверы, утилиты. Обеспечивает работу компьютера.</li>
+      <li><strong>Прикладное</strong> — программы для пользователя: офисные пакеты, браузеры, игры, редакторы.</li>
+      <li><strong>Инструментальное</strong> — средства разработки: языки программирования, среды, трансляторы.</li>
+    </ul>
+    <p><strong>Компилятор</strong> переводит всю программу в машинный код целиком. <strong>Интерпретатор</strong> выполняет программу построчно.</p>
+
+    <h2>6. Ловушки</h2>
+    <div class="warn">
+      <ul>
+        <li>ОЗУ (RAM) <strong>энергозависима</strong>: при выключении данные теряются.</li>
+        <li>ПЗУ (ROM) <strong>энергонезависима</strong> и хранит программы загрузки.</li>
+        <li>CMOS питается от <strong>батарейки</strong>, поэтому настройки сохраняются.</li>
+        <li>VRAM — это <strong>видеопамять</strong>, а не оперативная память общего назначения.</li>
+        <li>Сканер — устройство <strong>ввода</strong>, принтер — <strong>вывода</strong>.</li>
+      </ul>
+    </div>
+
+    <h2>Мини-тест (12 вопросов)</h2>
+    <div class="quiz">
+      <div class="q" data-correct="2">
+        <p class="qtext">1. Что выполняет АЛУ?</p>
+        <div class="opts">
+          <button data-opt>хранит данные</button>
+          <button data-opt>управляет устройствами</button>
+          <button data-opt>арифметические и логические операции</button>
+          <button data-opt>выводит изображение</button>
+        </div>
+        <div class="explain" hidden>АЛУ — арифметико-логическое устройство.</div>
+      </div>
+
+      <div class="q" data-correct="0">
+        <p class="qtext">2. Какая память энергозависима?</p>
+        <div class="opts">
+          <button data-opt>ОЗУ (RAM)</button>
+          <button data-opt>ПЗУ (ROM)</button>
+          <button data-opt>CMOS</button>
+          <button data-opt>флеш-память</button>
+        </div>
+        <div class="explain" hidden>ОЗУ теряет данные при выключении питания.</div>
+      </div>
+
+      <div class="q" data-correct="1">
+        <p class="qtext">3. Что хранит ПЗУ (ROM)?</p>
+        <div class="opts">
+          <button data-opt>текущие документы</button>
+          <button data-opt>программы загрузки и BIOS</button>
+          <button data-opt>видеоизображение</button>
+          <button data-opt>настройки пользователя</button>
+        </div>
+        <div class="explain" hidden>ПЗУ — энергонезависимая память с программами загрузки.</div>
+      </div>
+
+      <div class="q" data-correct="2">
+        <p class="qtext">4. От чего питается CMOS-память?</p>
+        <div class="opts">
+          <button data-opt>от процессора</button>
+          <button data-opt>от блока питания</button>
+          <button data-opt>от батарейки</button>
+          <button data-opt>от видеокарты</button>
+        </div>
+        <div class="explain" hidden>CMOS питается от батарейки на материнской плате.</div>
+      </div>
+
+      <div class="q" data-correct="3">
+        <p class="qtext">5. VRAM — это…</p>
+        <div class="opts">
+          <button data-opt>постоянная память</button>
+          <button data-opt>кэш процессора</button>
+          <button data-opt>внешний диск</button>
+          <button data-opt>видеопамять</button>
+        </div>
+        <div class="explain" hidden>VRAM — память видеокарты.</div>
+      </div>
+
+      <div class="q" data-correct="1">
+        <p class="qtext">6. Какая память самая быстрая и близкая к процессору?</p>
+        <div class="opts">
+          <button data-opt>ОЗУ</button>
+          <button data-opt>кэш</button>
+          <button data-opt>HDD</button>
+          <button data-opt>SSD</button>
+        </div>
+        <div class="explain" hidden>Кэш находится между процессором и ОЗУ и работает быстрее.</div>
+      </div>
+
+      <div class="q" data-correct="0">
+        <p class="qtext">7. Какое устройство является устройством вывода?</p>
+        <div class="opts">
+          <button data-opt>монитор</button>
+          <button data-opt>сканер</button>
+          <button data-opt>клавиатура</button>
+          <button data-opt>микрофон</button>
+        </div>
+        <div class="explain" hidden>Монитор выводит изображение.</div>
+      </div>
+
+      <div class="q" data-correct="2">
+        <p class="qtext">8. Какое устройство является устройством ввода?</p>
+        <div class="opts">
+          <button data-opt>принтер</button>
+          <button data-opt>колонки</button>
+          <button data-opt>сканер</button>
+          <button data-opt>проектор</button>
+        </div>
+        <div class="explain" hidden>Сканер вводит изображение в компьютер.</div>
+      </div>
+
+      <div class="q" data-correct="3">
+        <p class="qtext">9. Что относится к внешней памяти?</p>
+        <div class="opts">
+          <button data-opt>регистры</button>
+          <button data-opt>кэш</button>
+          <button data-opt>ОЗУ</button>
+          <button data-opt>SSD</button>
+        </div>
+        <div class="explain" hidden>SSD — внешний (долговременный) накопитель.</div>
+      </div>
+
+      <div class="q" data-correct="1">
+        <p class="qtext">10. Что делает компилятор?</p>
+        <div class="opts">
+          <button data-opt>выполняет программу построчно</button>
+          <button data-opt>переводит всю программу в машинный код</button>
+          <button data-opt>хранит данные</button>
+          <button data-opt>выводит изображение</button>
+        </div>
+        <div class="explain" hidden>Компилятор транслирует программу целиком.</div>
+      </div>
+
+      <div class="q" data-correct="0">
+        <p class="qtext">11. Что относится к системному ПО?</p>
+        <div class="opts">
+          <button data-opt>операционная система</button>
+          <button data-opt>текстовый редактор</button>
+          <button data-opt>игра</button>
+          <button data-opt>браузер</button>
+        </div>
+        <div class="explain" hidden>ОС — системное программное обеспечение.</div>
+      </div>
+
+      <div class="q" data-correct="2">
+        <p class="qtext">12. Какой принцип относится к принципам фон Неймана?</p>
+        <div class="opts">
+          <button data-opt>случайный доступ к данным</button>
+          <button data-opt>параллельная обработка</button>
+          <button data-opt>двоичное кодирование</button>
+          <button data-opt>кэширование</button>
+        </div>
+        <div class="explain" hidden>Двоичное кодирование — один из принципов фон Неймана.</div>
+      </div>
+    </div>
+
+    <div class="pager">
+      <a href="03-logic.html">← Алгебра логики</a>
+      <a href="05-networks.html">Компьютерные сети →</a>
+    </div>
+  </main>
+
+  <footer class="site">Учебные материалы для подготовки к ЕНТ по информатике.</footer>
+  <script src="../app.js"></script>
+</body>
+</html>

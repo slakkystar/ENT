@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Веб: HTML и CSS — ЕНТ Информатика</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">ЕНТ <span>Информатика</span></a>
+    <div class="spacer"></div>
+    <button class="menu-btn" aria-label="Меню">☰</button>
+  </header>
+
+  <nav class="sidebar">
+    <a href="../index.html">Главная</a>
+    <div class="nav-title">Разделы</div>
+    <a href="01-information.html">1. Информация и кодирование</a>
+    <a href="02-number-systems.html">2. Системы счисления</a>
+    <a href="03-logic.html">3. Алгебра логики</a>
+    <a href="04-architecture.html">4. Архитектура ПК</a>
+    <a href="05-networks.html">5. Компьютерные сети</a>
+    <a href="06-databases.html">6. Базы данных и SQL</a>
+    <a href="07-spreadsheets.html">7. Электронные таблицы</a>
+    <a href="08-python.html">8. Программирование Python</a>
+    <a href="09-web.html" class="active">9. Веб: HTML и CSS</a>
+    <a href="10-ai-economy.html">10. ИИ и цифровая экономика</a>
+  </nav>
+
+  <main class="content">
+    <h1>Веб: HTML, CSS, JavaScript</h1>
+    <p class="lead">Структура страницы, теги, атрибуты, оформление через CSS, скрипты JavaScript и связка PHP + MySQL.</p>
+
+    <h2>1. Структура HTML-документа</h2>
+    <pre><code>&lt;!doctype html&gt;
+&lt;html lang="ru"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;Заголовок вкладки&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  Содержимое страницы
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+    <h2>2. Основные теги</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Тег</th><th>Назначение</th></tr></thead>
+        <tbody>
+          <tr><td>h1 … h6</td><td>заголовки (h1 — самый крупный)</td></tr>
+          <tr><td>p</td><td>абзац</td></tr>
+          <tr><td>br</td><td>перенос строки</td></tr>
+          <tr><td>hr</td><td>горизонтальная линия</td></tr>
+          <tr><td>b / strong</td><td>жирный</td></tr>
+          <tr><td>i / em</td><td>курсив</td></tr>
+          <tr><td>u</td><td>подчёркнутый</td></tr>
+          <tr><td>s</td><td>зачёркнутый</td></tr>
+          <tr><td>img</td><td>изображение</td></tr>
+          <tr><td>a</td><td>ссылка</td></tr>
+          <tr><td>ul / ol / li</td><td>списки</td></tr>
+          <tr><td>table / tr / td</td><td>таблица</td></tr>
+          <tr><td>audio / video</td><td>аудио и видео</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>3. Атрибуты</h2>
+    <ul>
+      <li><code>src</code> — путь к файлу (у img, audio, video).</li>
+      <li><code>href</code> — адрес ссылки (у a).</li>
+      <li><code>alt</code> — текст вместо изображения.</li>
+      <li><code>name</code> — имя элемента/якоря.</li>
+      <li><code>controls</code> — показать элементы управления (audio/video).</li>
+      <li><code>width</code> — ширина (у video, img).</li>
+    </ul>
+    <pre><code>&lt;img src="photo.jpg" alt="Фото"&gt;
+&lt;a href="https://example.com"&gt;Ссылка&lt;/a&gt;
+&lt;audio src="song.mp3" controls&gt;&lt;/audio&gt;
+&lt;video src="clip.mp4" controls width="640"&gt;&lt;/video&gt;</code></pre>
+
+    <h2>4. Пробелы и переносы</h2>
+    <p>Браузер <strong>схлопывает</strong> несколько пробелов в один, а переносы строк игнорирует. Для переноса используют <code>&lt;br&gt;</code>, для сохранения форматирования — <code>&lt;pre&gt;</code>.</p>
+
+    <h2>5. CSS</h2>
+    <p><strong>CSS</strong> отвечает за оформление. Способы подключения: внешний файл (<code>&lt;link rel="stylesheet" href="style.css"&gt;</code>), внутренний (<code>&lt;style&gt;</code>), inline (<code>style="…"</code>).</p>
+    <pre><code>p {
+  color: blue;
+  background: #eee;
+  font-size: 16px;
+  font-family: Arial, sans-serif;
+  border: 1px solid #ccc;
+}</code></pre>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Свойство</th><th>Что задаёт</th></tr></thead>
+        <tbody>
+          <tr><td>color</td><td>цвет текста</td></tr>
+          <tr><td>background</td><td>фон</td></tr>
+          <tr><td>font-size</td><td>размер шрифта</td></tr>
+          <tr><td>font-family</td><td>гарнитуру шрифта</td></tr>
+          <tr><td>font-style</td><td>курсив</td></tr>
+          <tr><td>text-align</td><td>выравнивание текста</td></tr>
+          <tr><td>border</td><td>рамку</td></tr>
+          <tr><td>margin / padding</td><td>внешний / внутренний отступ</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Каскадность</strong> — при конфликте стилей побеждает более приоритетный: inline → id → class → тег. <strong>Селекторы:</strong> тег (<code>p</code>), класс (<code>.menu</code>), id (<code>#main</code>).</p>
+
+    <h2>6. JavaScript</h2>
+    <p>Скрипт подключают тегом <code>&lt;script&gt;</code>. Тип обычно <code>type="application/javascript"</code>.</p>
+    <pre><code>&lt;script type="application/javascript"&gt;
+  alert("Hello, World!");
+&lt;/script&gt;</code></pre>
+    <ul>
+      <li><code>alert("…")</code> — окно с сообщением.</li>
+      <li><code>prompt("…")</code> — окно ввода.</li>
+      <li><code>confirm("…")</code> — окно подтверждения (OK/Отмена).</li>
+      <li><code>document.write("…")</code> — вывод в документ.</li>
+    </ul>
+
+    <h2>7. PHP + MySQL</h2>
+    <p>После работы с базой соединение закрывают: <code>$mysqli-&gt;close();</code>. Это освобождает ресурсы сервера.</p>
+
+    <h2>8. Ловушки</h2>
+    <div class="warn">
+      <ul>
+        <li>Изображение — <code>&lt;img src="…"&gt;</code>, а не <code>&lt;image&gt;</code>.</li>
+        <li>Цвет текста — <code>color</code>, фон — <code>background</code>.</li>
+        <li>Несколько пробелов в HTML схлопываются; для переноса нужен <code>&lt;br&gt;</code>.</li>
+        <li>Для диалога с сообщением — <code>alert</code>, для ввода — <code>prompt</code>.</li>
+        <li>Атрибут ссылки — <code>href</code>, а не <code>src</code>.</li>
+      </ul>
+    </div>
+
+    <h2>Мини-тест (16 вопросов)</h2>
+    <div class="quiz">
+      <div class="q" data-correct="1">
+        <p class="qtext">1. Какой тег вставляет изображение?</p>
+        <div class="opts">
+          <button data-opt>&lt;image&gt;</button>
+          <button data-opt>&lt;img&gt;</button>
+          <button data-opt>&lt;picture&gt;</button>
+          <button data-opt>&lt;src&gt;</button>
+        </div>
+        <div class="explain" hidden>Изображение вставляется тегом &lt;img&gt;.</div>
+      </div>
+
+      <div class="q" data-correct="2">
+        <p class="qtext">2. Какой атрибут задаёт путь к изображению?</p>
+        <div class="opts">
+          <button data-opt>href</button>
+          <button data-opt>alt</button>
+          <button data-opt>src</button>
+          <button data-opt>name</button>
+        </div>
+        <div class="explain" hidden>src — источник файла.</div>
+      </div>
+
+      <div class="q" data-correct="0">
+        <p class="qtext">3. Какой тег создаёт самый крупный заголовок?</p>
+        <div class="opts">
+          <button data-opt>&lt;h1&gt;</button>
+          <button data-opt>&lt;h3&gt;</button>
+          <button data-opt>&lt;h6&gt;</button>
+          <button data-opt>&lt;title&gt;</button>
+        </div>
+        <div class="explain" hidden>h1 — самый крупный заголовок.</div>
+      </div>
+
+      <div class="q" data-correct="3">
+        <p class="qtext">4. Какой тег делает текст подчёркнутым?</p>
+        <div class="opts">
+          <button data-opt>&lt;b&gt;</button>
+          <button data-opt>&lt;i&gt;</button>
+          <button data-opt>&lt;s&gt;</button>
+          <button data-opt>&lt;u&gt;</button>
+        </div>
+        <div class="explain" hidden>u — underline, подчёркивание.</div>
+      </div>
+
+      <div class="q" data-correct="2">
+        <p class="qtext">5. Какой тег делает текст зачёркнутым?</p>
+        <div class="opts">
+          <button data-opt>&lt;u&gt;</button>
+          <button data-opt>&lt;i&gt;</button>
+          <button data-opt>&lt;s&gt;</button>
+          <button data-opt>&lt;b&gt;</button>
+        </div>
+        <div class="explain" hidden>s — strikethrough, зачёркивание.</div>
+      </div>
+
+      <div class="q" data-correct="1">
+        <p class="qtext">6. Какой тег создаёт ссылку?</p>
+        <div class="opts">
+          <button data-opt>&lt;link&gt;</button>
+          <button data-opt>&lt;a&gt;</button>
+          <button data-opt>&lt;href&gt;</button>
+          <button data-opt>&lt;url&gt;</button>
+        </div>
+        <div class="explain" hidden>Ссылка — тег &lt;a&gt;.</div>
+      </div>
+
+      <div class="q" data-correct="0">
+        <p class="qtext">7. Какой атрибут задаёт адрес ссылки?</p>
+        <div class="opts">
+          <button data-opt>href</button>
+          <button data-opt>src</button>
+          <button data-opt>alt</button>
+          <button data-opt>width</button>
+        </div>
+        <div class="explain" hidden>href — адрес перехода.</div>
+      </div>
+
+      <div class="q" data-correct="2">
+        <p class="qtext">8. Какое CSS-свойство задаёт цвет текста?</p>
+        <div class="opts">
+          <button data-opt>background</button>
+          <button data-opt>font-size</button>
+          <button data-opt>color</button>
+          <button data-opt>border</button>
+        </div>
+        <div class="explain" hidden>color — цвет текста.</div>
+      </div>
+
+      <div class="q" data-correct="1">
+        <p class="qtext">9. Какое CSS-свойство задаёт фон?</p>
+        <div class="opts">
+          <button data-opt>color</button>
+          <button data-opt>background</button>
+          <button data-opt>font-family</button>
+          <button data-opt>margin</button>
+        </div>
+        <div class="explain" hidden>background — фон элемента.</div>
+      </div>
+
+      <div class="q" data-correct="3">
+        <p class="qtext">10. Какое CSS-свойство задаёт размер шрифта?</p>
+        <div class="opts">
+          <button data-opt>font-family</button>
+          <button data-opt>color</button>
+          <button data-opt>text-align</button>
+          <button data-opt>font-size</button>
+        </div>
+        <div class="explain" hidden>font-size — размер шрифта.</div>
+      </div>
+
+      <div class="q" data-correct="0">
+        <p class="qtext">11. Какое CSS-свойство задаёт рамку?</p>
+        <div class="opts">
+          <button data-opt>border</button>
+          <button data-opt>padding</button>
+          <button data-opt>margin</button>
+          <button data-opt>background</button>
+        </div>
+        <div class="explain" hidden>border — рамка элемента.</div>
+      </div>
+
+      <div class="q" data-correct="2">
+        <p class="qtext">12. Что такое каскадность CSS?</p>
+        <div class="opts">
+          <button data-opt>создание таблиц</button>
+          <button data-opt>подключение скриптов</button>
+          <button data-opt>приоритет стилей при конфликте</button>
+          <button data-opt>сжатие изображений</button>
+        </div>
+        <div class="explain" hidden>Каскадность определяет, какой стиль победит.</div>
+      </div>
+
+      <div class="q" data-correct="1">
+        <p class="qtext">13. Какая функция JS показывает окно с сообщением?</p>
+        <div class="opts">
+          <button data-opt>prompt</button>
+          <button data-opt>alert</button>
+          <button data-opt>confirm</button>
+          <button data-opt>write</button>
+        </div>
+        <div class="explain" hidden>alert — окно с сообщением.</div>
+      </div>
+
+      <div class="q" data-correct="3">
+        <p class="qtext">14. Какая функция JS запрашивает ввод?</p>
+        <div class="opts">
+          <button data-opt>alert</button>
+          <button data-opt>confirm</button>
+          <button data-opt>write</button>
+          <button data-opt>prompt</button>
+        </div>
+        <div class="explain" hidden>prompt — окно ввода.</div>
+      </div>
+
+      <div class="q" data-correct="2">
+        <p class="qtext">15. Какой атрибут включает элементы управления у audio/video?</p>
+        <div class="opts">
+          <button data-opt>src</button>
+          <button data-opt>width</button>
+          <button data-opt>controls</button>
+          <button data-opt>href</button>
+        </div>
+        <div class="explain" hidden>controls показывает плеер.</div>
+      </div>
+
+      <div class="q" data-correct="0">
+        <p class="qtext">16. Как закрыть соединение с MySQL в PHP?</p>
+        <div class="opts">
+          <button data-opt>$mysqli-&gt;close();</button>
+          <button data-opt>mysql_end();</button>
+          <button data-opt>close($mysqli);</button>
+          <button data-opt>$mysqli.stop();</button>
+        </div>
+        <div class="explain" hidden>Соединение закрывают методом close().</div>
+      </div>
+    </div>
+
+    <div class="pager">
+      <a href="08-python.html">← Программирование Python</a>
+      <a href="10-ai-economy.html">ИИ и цифровая экономика →</a>
+    </div>
+  </main>
+
+  <footer class="site">Учебные материалы для подготовки к ЕНТ по информатике.</footer>
+  <script src="../app.js"></script>
+</body>
+</html>

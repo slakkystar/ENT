@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Программирование Python — ЕНТ Информатика</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">ЕНТ <span>Информатика</span></a>
+    <div class="spacer"></div>
+    <button class="menu-btn" aria-label="Меню">☰</button>
+  </header>
+
+  <nav class="sidebar">
+    <a href="../index.html">Главная</a>
+    <div class="nav-title">Разделы</div>
+    <a href="01-information.html">1. Информация и кодирование</a>
+    <a href="02-number-systems.html">2. Системы счисления</a>
+    <a href="03-logic.html">3. Алгебра логики</a>
+    <a href="04-architecture.html">4. Архитектура ПК</a>
+    <a href="05-networks.html">5. Компьютерные сети</a>
+    <a href="06-databases.html">6. Базы данных и SQL</a>
+    <a href="07-spreadsheets.html">7. Электронные таблицы</a>
+    <a href="08-python.html" class="active">8. Программирование Python</a>
+    <a href="09-web.html">9. Веб: HTML и CSS</a>
+    <a href="10-ai-economy.html">10. ИИ и цифровая экономика</a>
+  </nav>
+
+  <main class="content">
+    <h1>Программирование Python</h1>
+    <p class="lead">Самый частый раздел ЕНТ: синтаксис, условия, циклы, функции, строки, списки, random, файлы и алгоритмы.</p>
+
+    <h2>1. Основы</h2>
+    <p>Отступы (обычно 4 пробела) задают блок кода. Комментарий начинается с <code>#</code>. Ввод — <code>input()</code>, вывод — <code>print()</code>.</p>
+    <pre><code>x = int(input("Введите число: "))
+print("Квадрат:", x ** 2)</code></pre>
+    <p>Арифметика: <code>+ − * /</code>, целочисленное деление <code>//</code>, остаток <code>%</code>, степень <code>**</code>.</p>
+    <ul>
+      <li>7 // 2 = 3</li>
+      <li>7 % 2 = 1</li>
+      <li>2 ** 3 = 8</li>
+    </ul>
+
+    <h2>2. Условия</h2>
+    <pre><code>if x &gt; 0:
+    print("плюс")
+elif x == 0:
+    print("ноль")
+else:
+    print("минус")</code></pre>
+    <p>Логические операторы: <code>and</code>, <code>or</code>, <code>not</code>.</p>
+
+    <h2>3. Циклы</h2>
+    <p><strong>for</strong> перебирает последовательность, <strong>range(start, stop, step)</strong> задаёт диапазон (stop не включается).</p>
+    <pre><code>for i in range(0, 20, 2):
+    print(i)   # 0, 2, 4, ..., 18 — всего 10 итераций</code></pre>
+    <p><strong>while</strong> выполняется, пока условие истинно.</p>
+    <pre><code>i = 0
+while i &lt; 5:
+    print(i)
+    i += 1</code></pre>
+    <ul>
+      <li><code>continue</code> — перейти к следующей итерации.</li>
+      <li><code>break</code> — прервать цикл.</li>
+    </ul>
+
+    <h2>4. Функции</h2>
+    <pre><code>def gcd(a, b):
+    while b:
+        a, b = b, a % b
+    return a
+
+print(gcd(48, 18))   # 6</code></pre>
+    <p><strong>return</strong> возвращает результат. Без return функция вернёт <code>None</code>. <strong>Рекурсия</strong> — вызов функцией самой себя.</p>
+
+    <h2>5. Строки</h2>
+    <ul>
+      <li><code>len(s)</code> — длина.</li>
+      <li><code>s.count("а")</code> — число вхождений.</li>
+      <li><code>s.upper()</code> / <code>s.lower()</code> — регистр.</li>
+      <li><code>s.split(",")</code> — разбить по разделителю.</li>
+      <li><code>s.isdigit()</code> — состоит ли из цифр.</li>
+      <li><code>s.replace("a", "b")</code> — замена.</li>
+      <li><code>s.find("a")</code> — позиция подстроки.</li>
+    </ul>
+    <p><strong>Срезы:</strong> <code>s[start:stop:step]</code>. <code>s[::-1]</code> — перевёрнутая строка; <code>s[1:4]</code> — символы с 1 по 3.</p>
+
+    <h2>6. Списки</h2>
+    <ul>
+      <li><code>append(x)</code> — добавить в конец.</li>
+      <li><code>insert(i, x)</code> — вставить по индексу.</li>
+      <li><code>remove(x)</code> — удалить первое вхождение.</li>
+      <li><code>pop(i)</code> — удалить по индексу.</li>
+      <li><code>A.index(x)</code> — индекс первого вхождения.</li>
+      <li><code>min(A)</code>, <code>max(A)</code>, <code>sum(A)</code>, <code>len(A)</code>.</li>
+      <li><code>A.sort()</code> — сортирует <strong>на месте</strong> и возвращает <code>None</code>.</li>
+      <li><code>sorted(A)</code> — возвращает <strong>новый</strong> отсортированный список.</li>
+    </ul>
+    <p>Обмен значений: <code>a, b = b, a</code>.</p>
+
+    <h2>7. Модуль random</h2>
+    <ul>
+      <li><code>random.randint(1, 6)</code> — целое от 1 до 6 включительно.</li>
+      <li><code>random.randrange(1, 6)</code> — от 1 до 5 (6 не включается).</li>
+      <li><code>random.random()</code> — дробное от 0 до 1.</li>
+      <li><code>random.choice(seq)</code> — случайный элемент.</li>
+      <li><code>random.shuffle(A)</code> — перемешать на месте.</li>
+    </ul>
+
+    <h2>8. Файлы</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Режим</th><th>Действие</th></tr></thead>
+        <tbody>
+          <tr><td>"r"</td><td>чтение (файл должен существовать)</td></tr>
+          <tr><td>"w"</td><td>запись, <strong>перезаписывает</strong> файл</td></tr>
+          <tr><td>"a"</td><td>добавление в конец</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <pre><code>with open("data.txt", "w") as f:
+    f.write("Привет")</code></pre>
+
+    <h2>9. Алгоритмы</h2>
+    <p><strong>НОД (Евклид):</strong> пока b ≠ 0: a, b = b, a % b. Результат — a.</p>
+    <p><strong>НОК:</strong> a * b // НОД(a, b).</p>
+    <p><strong>Фибоначчи:</strong> 0, 1, 1, 2, 3, 5, 8, …</p>
+    <p><strong>Накопление суммы:</strong> s = 0; затем s += x в цикле.</p>
+
+    <h2>10. Ловушки</h2>
+    <div class="warn">
+      <ul>
+        <li><code>sort()</code> меняет список и возвращает <code>None</code>; <code>sorted()</code> создаёт новый.</li>
+        <li>range(0, 20, 2) даёт 10 чисел, а не 20.</li>
+        <li>Режим "w" <strong>стирает</strong> старое содержимое файла.</li>
+        <li>Индексы начинаются с 0; stop в срезе не включается.</li>
+        <li>randint включает верхнюю границу, randrange — нет.</li>
+      </ul>
+    </div>
+
+    <h2>Мини-тест (18 вопросов)</h2>
+    <div class="quiz">
+      <div class="q" data-correct="2">
+        <p class="qtext">1. Сколько итераций выполнит range(0, 20, 2)?</p>
+        <div class="opts">
+          <button data-opt>20</button>
+          <button data-opt>9</button>
+          <button data-opt>10</button>
+          <button data-opt>11</button>
+        </div>
+        <div class="explain" hidden>0,2,4,…,18 — 10 чисел.</div>
+      </div>
+
+      <div class="q" data-correct="0">
+        <p class="qtext">2. Чему равно 7 // 2?</p>
+        <div class="opts">
+          <button data-opt>3</button>
+          <button data-opt>3.5</button>
+          <button data-opt>4</button>
+          <button data-opt>1</button>
+        </div>
+        <div class="explain" hidden>// — целочисленное деление.</div>
+      </div>
+
+      <div class="q" data-correct="3">
+        <p class="qtext">3. Чему равно 7 % 2?</p>
+        <div class="opts">
+          <button data-opt>3</button>
+          <button data-opt>2</button>
+          <button data-opt>0</button>
+          <button data-opt>1</button>
+        </div>
+        <div class="explain" hidden>% — остаток от деления.</div>
+      </div>
+
+      <div class="q" data-correct="2">
+        <p class="qtext">4. Чему равно 2 ** 3?</p>
+        <div class="opts">
+          <button data-opt>6</button>
+          <button data-opt>9</button>
+          <button data-opt>8</button>
+          <button data-opt>5</button>
+        </div>
+        <div class="explain" hidden>** — возведение в степень: 2³ = 8.</div>
+      </div>
+
+      <div class="q" data-correct="1">
+        <p class="qtext">5. Что делает метод count() у строки?</p>
+        <div class="opts">
+          <button data-opt>удаляет символы</button>
+          <button data-opt>считает число вхождений подстроки</button>
+          <button data-opt>меняет регистр</button>
+          <button data-opt>делит строку</button>
+        </div>
+        <div class="explain" hidden>count() возвращает число вхождений.</div>
+      </div>
+
+      <div class="q" data-correct="3">
+        <p class="qtext">6. Что делает режим открытия файла "w"?</p>
+        <div class="opts">
+          <button data-opt>только читает</button>
+          <button data-opt>добавляет в конец</button>
+          <button data-opt>удаляет файл</button>
+          <button data-opt>перезаписывает файл</button>
+        </div>
+        <div class="explain" hidden>"w" — запись с перезаписью.</div>
+      </div>
+
+      <div class="q" data-correct="2">
+        <p class="qtext">7. Что вернёт B = sorted(A)?</p>
+        <div class="opts">
+          <button data-opt>отсортирует A на месте</button>
+          <button data-opt>отсортирует по убыванию</button>
+          <button data-opt>новый список по возрастанию</button>
+          <button data-opt>None</button>
+        </div>
+        <div class="explain" hidden>sorted() создаёт новый список.</div>
+      </div>
+
+      <div class="q" data-correct="1">
+        <p class="qtext">8. Что вернёт A.sort()?</p>
+        <div class="opts">
+          <button data-opt>новый список</button>
+          <button data-opt>None</button>
+          <button data-opt>число элементов</button>
+          <button data-opt>перевёрнутый список</button>
+        </div>
+        <div class="explain" hidden>sort() сортирует на месте и возвращает None.</div>
+      </div>
+
+      <div class="q" data-correct="0">
+        <p class="qtext">9. Чему равно len("hello")?</p>
+        <div class="opts">
+          <button data-opt>5</button>
+          <button data-opt>4</button>
+          <button data-opt>6</button>
+          <button data-opt>0</button>
+        </div>
+        <div class="explain" hidden>В слове hello 5 символов.</div>
+      </div>
+
+      <div class="q" data-correct="3">
+        <p class="qtext">10. Что вернёт "Hello".lower()?</p>
+        <div class="opts">
+          <button data-opt>"HELLO"</button>
+          <button data-opt>"Hello"</button>
+          <button data-opt>"hello world"</button>
+          <button data-opt>"hello"</button>
+        </div>
+        <div class="explain" hidden>lower() переводит в нижний регистр.</div>
+      </div>
+
+      <div class="q" data-correct="2">
+        <p class="qtext">11. Что вернёт "a,b,c".split(",")?</p>
+        <div class="opts">
+          <button data-opt>"abc"</button>
+          <button data-opt>["a,b,c"]</button>
+          <button data-opt>["a", "b", "c"]</button>
+          <button data-opt>("a", "b", "c")</button>
+        </div>
+        <div class="explain" hidden>split() разбивает строку по разделителю.</div>
+      </div>
+
+      <div class="q" data-correct="1">
+        <p class="qtext">12. Что вернёт "123".isdigit()?</p>
+        <div class="opts">
+          <button data-opt>False</button>
+          <button data-opt>True</button>
+          <button data-opt>123</button>
+          <button data-opt>None</button>
+        </div>
+        <div class="explain" hidden>Строка состоит только из цифр → True.</div>
+      </div>
+
+      <div class="q" data-correct="3">
+        <p class="qtext">13. Что делает s[::-1]?</p>
+        <div class="opts">
+          <button data-opt>удаляет первый символ</button>
+          <button data-opt>берёт первые 2 символа</button>
+          <button data-opt>дублирует строку</button>
+          <button data-opt>переворачивает строку</button>
+        </div>
+        <div class="explain" hidden>Отрицательный шаг переворачивает строку.</div>
+      </div>
+
+      <div class="q" data-correct="0">
+        <p class="qtext">14. Какой диапазон у random.randint(1, 6)?</p>
+        <div class="opts">
+          <button data-opt>1…6 включительно</button>
+          <button data-opt>1…5</button>
+          <button data-opt>0…6</button>
+          <button data-opt>0…1</button>
+        </div>
+        <div class="explain" hidden>randint включает обе границы.</div>
+      </div>
+
+      <div class="q" data-correct="2">
+        <p class="qtext">15. Чему равен gcd(48, 18)?</p>
+        <div class="opts">
+          <button data-opt>2</button>
+          <button data-opt>3</button>
+          <button data-opt>6</button>
+          <button data-opt>12</button>
+        </div>
+        <div class="explain" hidden>НОД(48, 18) = 6.</div>
+      </div>
+
+      <div class="q" data-correct="1">
+        <p class="qtext">16. Что делает метод append() у списка?</p>
+        <div class="opts">
+          <button data-opt>вставляет по индексу</button>
+          <button data-opt>добавляет в конец</button>
+          <button data-opt>удаляет элемент</button>
+          <button data-opt>сортирует</button>
+        </div>
+        <div class="explain" hidden>append() добавляет элемент в конец.</div>
+      </div>
+
+      <div class="q" data-correct="3">
+        <p class="qtext">17. Что делает continue?</p>
+        <div class="opts">
+          <button data-opt>прерывает цикл</button>
+          <button data-opt>завершает программу</button>
+          <button data-opt>пропускает функцию</button>
+          <button data-opt>переходит к следующей итерации</button>
+        </div>
+        <div class="explain" hidden>continue пропускает остаток текущей итерации.</div>
+      </div>
+
+      <div class="q" data-correct="0">
+        <p class="qtext">18. Что делает break?</p>
+        <div class="opts">
+          <button data-opt>прерывает цикл</button>
+          <button data-opt>продолжает цикл</button>
+          <button data-opt>возвращает значение</button>
+          <button data-opt>создаёт список</button>
+        </div>
+        <div class="explain" hidden>break досрочно завершает цикл.</div>
+      </div>
+    </div>
+
+    <div class="pager">
+      <a href="07-spreadsheets.html">← Электронные таблицы</a>
+      <a href="09-web.html">Веб: HTML и CSS →</a>
+    </div>
+  </main>
+
+  <footer class="site">Учебные материалы для подготовки к ЕНТ по информатике.</footer>
+  <script src="../app.js"></script>
+</body>
+</html>

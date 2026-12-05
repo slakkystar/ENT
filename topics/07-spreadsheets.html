@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Электронные таблицы — ЕНТ Информатика</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">ЕНТ <span>Информатика</span></a>
+    <div class="spacer"></div>
+    <button class="menu-btn" aria-label="Меню">☰</button>
+  </header>
+
+  <nav class="sidebar">
+    <a href="../index.html">Главная</a>
+    <div class="nav-title">Разделы</div>
+    <a href="01-information.html">1. Информация и кодирование</a>
+    <a href="02-number-systems.html">2. Системы счисления</a>
+    <a href="03-logic.html">3. Алгебра логики</a>
+    <a href="04-architecture.html">4. Архитектура ПК</a>
+    <a href="05-networks.html">5. Компьютерные сети</a>
+    <a href="06-databases.html">6. Базы данных и SQL</a>
+    <a href="07-spreadsheets.html" class="active">7. Электронные таблицы</a>
+    <a href="08-python.html">8. Программирование Python</a>
+    <a href="09-web.html">9. Веб: HTML и CSS</a>
+    <a href="10-ai-economy.html">10. ИИ и цифровая экономика</a>
+  </nav>
+
+  <main class="content">
+    <h1>Электронные таблицы</h1>
+    <p class="lead">Ссылки, формулы, функции, форматы ячеек, диаграммы и типичные ошибки Excel.</p>
+
+    <h2>1. Ячейки и диапазоны</h2>
+    <p>Ячейка имеет адрес: <strong>столбец + строка</strong> (A1, B5, C10). <strong>Диапазон</strong> записывается через двоеточие: A1:A10 — все ячейки с A1 по A10.</p>
+
+    <h2>2. Формулы</h2>
+    <p>Формула начинается со знака <strong>=</strong>. Примеры операторов: + − * / ^ (степень).</p>
+    <p><code>=A3/B3</code> — деление значения A3 на B3.</p>
+
+    <h2>3. Относительные и абсолютные ссылки</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Ссылка</th><th>Тип</th><th>При копировании</th></tr></thead>
+        <tbody>
+          <tr><td>A1</td><td>относительная</td><td>меняются и столбец, и строка</td></tr>
+          <tr><td>$A$1</td><td>абсолютная</td><td>не меняется</td></tr>
+          <tr><td>$A1</td><td>смешанная</td><td>столбец фиксирован, строка меняется</td></tr>
+          <tr><td>A$1</td><td>смешанная</td><td>строка фиксирована, столбец меняется</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Пример:</strong> =A3/B3, скопированная вниз в строку 4, станет =A4/B4. =$A$5 при копировании в любую ячейку останется =$A$5.</p>
+
+    <h2>4. Функции</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Функция</th><th>Что делает</th></tr></thead>
+        <tbody>
+          <tr><td>SUM(A1:A10)</td><td>сумма</td></tr>
+          <tr><td>AVERAGE(A1:A10)</td><td>среднее арифметическое</td></tr>
+          <tr><td>MIN / MAX</td><td>минимум / максимум</td></tr>
+          <tr><td>COUNT</td><td>количество числовых ячеек</td></tr>
+          <tr><td>COUNTA</td><td>количество непустых ячеек</td></tr>
+          <tr><td>IF(условие; да; нет)</td><td>логическая проверка</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Текстовые функции:</strong> ПСТР (часть строки), ЛЕВСИМВ (левые символы), ПРАВСИМВ (правые символы), СТРОЧН (нижний регистр), ПРОПИСН (верхний регистр), ДЛСТР (длина строки).</p>
+
+    <h2>5. Форматы ячеек</h2>
+    <ul>
+      <li><strong>Общий</strong> — по умолчанию.</li>
+      <li><strong>Числовой</strong> — число с заданным числом знаков.</li>
+      <li><strong>Денежный</strong> — для денег (с валютой).</li>
+      <li><strong>Процентный</strong> — умножает на 100 и добавляет %.</li>
+      <li><strong>Дата</strong> — дата в выбранном формате.</li>
+    </ul>
+
+    <h2>6. Диаграммы</h2>
+    <p>Типы: гистограмма (столбцы), график (линия), круговая, точечная. График функции <strong>y = x²</strong> — парабола, строится как точечная диаграмма или график.</p>
+
+    <h2>7. Ошибки</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Ошибка</th><th>Причина</th></tr></thead>
+        <tbody>
+          <tr><td>#DIV/0!</td><td>деление на ноль</td></tr>
+          <tr><td>#NAME?</td><td>неизвестное имя функции</td></tr>
+          <tr><td>#VALUE!</td><td>неверный тип данных</td></tr>
+          <tr><td>#REF!</td><td>неверная ссылка</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>8. Ловушки</h2>
+    <div class="warn">
+      <ul>
+        <li>Знак <strong>$</strong> фиксирует столбец или строку — не путай $A1 и A$1.</li>
+        <li>При копировании относительные ссылки <strong>сдвигаются</strong>.</li>
+        <li>COUNT считает только числа, COUNTA — все непустые.</li>
+        <li>Процентный формат сам умножает на 100.</li>
+        <li>Формула всегда начинается с =, иначе это текст.</li>
+      </ul>
+    </div>
+
+    <h2>Мини-тест (13 вопросов)</h2>
+    <div class="quiz">
+      <div class="q" data-correct="2">
+        <p class="qtext">1. С какого знака начинается формула в Excel?</p>
+        <div class="opts">
+          <button data-opt>+</button>
+          <button data-opt>#</button>
+          <button data-opt>=</button>
+          <button data-opt>@</button>
+        </div>
+        <div class="explain" hidden>Формула начинается со знака =.</div>
+      </div>
+
+      <div class="q" data-correct="1">
+        <p class="qtext">2. Что означает ссылка $A$1?</p>
+        <div class="opts">
+          <button data-opt>относительная</button>
+          <button data-opt>абсолютная</button>
+          <button data-opt>смешанная</button>
+          <button data-opt>ошибочная</button>
+        </div>
+        <div class="explain" hidden>$ фиксирует и столбец, и строку.</div>
+      </div>
+
+      <div class="q" data-correct="0">
+        <p class="qtext">3. Формулу =A3/B3 скопировали вниз в строку 4. Что получится?</p>
+        <div class="opts">
+          <button data-opt>=A4/B4</button>
+          <button data-opt>=A3/B3</button>
+          <button data-opt>=$A$3/$B$3</button>
+          <button data-opt>=A5/B5</button>
+        </div>
+        <div class="explain" hidden>Относительные ссылки сдвигаются на строку вниз.</div>
+      </div>
+
+      <div class="q" data-correct="3">
+        <p class="qtext">4. Что будет с =$A$5 при копировании в другую ячейку?</p>
+        <div class="opts">
+          <button data-opt>=A6</button>
+          <button data-opt>=B5</button>
+          <button data-opt>=A5</button>
+          <button data-opt>=$A$5</button>
+        </div>
+        <div class="explain" hidden>Абсолютная ссылка не меняется.</div>
+      </div>
+
+      <div class="q" data-correct="2">
+        <p class="qtext">5. Что будет с =A$1 при копировании вниз?</p>
+        <div class="opts">
+          <button data-opt>=A2</button>
+          <button data-opt>=B$1</button>
+          <button data-opt>=A$1</button>
+          <button data-opt>=$A$1</button>
+        </div>
+        <div class="explain" hidden>Строка зафиксирована, поэтому =A$1.</div>
+      </div>
+
+      <div class="q" data-correct="1">
+        <p class="qtext">6. Что будет с =$A1 при копировании вправо?</p>
+        <div class="opts">
+          <button data-opt>=$B1</button>
+          <button data-opt>=$A1</button>
+          <button data-opt>=A1</button>
+          <button data-opt>=$A2</button>
+        </div>
+        <div class="explain" hidden>Столбец зафиксирован, поэтому =$A1.</div>
+      </div>
+
+      <div class="q" data-correct="0">
+        <p class="qtext">7. Какая функция вычисляет сумму?</p>
+        <div class="opts">
+          <button data-opt>SUM</button>
+          <button data-opt>AVERAGE</button>
+          <button data-opt>MIN</button>
+          <button data-opt>COUNT</button>
+        </div>
+        <div class="explain" hidden>SUM — сумма.</div>
+      </div>
+
+      <div class="q" data-correct="2">
+        <p class="qtext">8. Какая функция вычисляет среднее?</p>
+        <div class="opts">
+          <button data-opt>SUM</button>
+          <button data-opt>MAX</button>
+          <button data-opt>AVERAGE</button>
+          <button data-opt>COUNTA</button>
+        </div>
+        <div class="explain" hidden>AVERAGE — среднее арифметическое.</div>
+      </div>
+
+      <div class="q" data-correct="3">
+        <p class="qtext">9. Для чего используется денежный формат?</p>
+        <div class="opts">
+          <button data-opt>для даты</button>
+          <button data-opt>для процентов</button>
+          <button data-opt>для текста</button>
+          <button data-opt>для денежных значений</button>
+        </div>
+        <div class="explain" hidden>Денежный формат показывает валюту.</div>
+      </div>
+
+      <div class="q" data-correct="1">
+        <p class="qtext">10. Что означает ошибка #DIV/0!?</p>
+        <div class="opts">
+          <button data-opt>неверная ссылка</button>
+          <button data-opt>деление на ноль</button>
+          <button data-opt>неизвестная функция</button>
+          <button data-opt>неверный тип</button>
+        </div>
+        <div class="explain" hidden>#DIV/0! — деление на ноль.</div>
+      </div>
+
+      <div class="q" data-correct="0">
+        <p class="qtext">11. Что делает функция ПСТР?</p>
+        <div class="opts">
+          <button data-opt>выделяет часть строки</button>
+          <button data-opt>считает сумму</button>
+          <button data-opt>меняет регистр</button>
+          <button data-opt>строит диаграмму</button>
+        </div>
+        <div class="explain" hidden>ПСТР (MID) выделяет подстроку.</div>
+      </div>
+
+      <div class="q" data-correct="2">
+        <p class="qtext">12. Что делает функция СТРОЧН?</p>
+        <div class="opts">
+          <button data-opt>переводит в верхний регистр</button>
+          <button data-opt>считает длину</button>
+          <button data-opt>переводит в нижний регистр</button>
+          <button data-opt>удаляет пробелы</button>
+        </div>
+        <div class="explain" hidden>СТРОЧН (LOWER) — нижний регистр.</div>
+      </div>
+
+      <div class="q" data-correct="3">
+        <p class="qtext">13. Какой график у функции y = x²?</p>
+        <div class="opts">
+          <button data-opt>прямая</button>
+          <button data-opt>окружность</button>
+          <button data-opt>гипербола</button>
+          <button data-opt>парабола</button>
+        </div>
+        <div class="explain" hidden>y = x² — парабола.</div>
+      </div>
+    </div>
+
+    <div class="pager">
+      <a href="06-databases.html">← Базы данных и SQL</a>
+      <a href="08-python.html">Программирование Python →</a>
+    </div>
+  </main>
+
+  <footer class="site">Учебные материалы для подготовки к ЕНТ по информатике.</footer>
+  <script src="../app.js"></script>
+</body>
+</html>

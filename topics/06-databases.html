@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Базы данных и SQL — ЕНТ Информатика</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">ЕНТ <span>Информатика</span></a>
+    <div class="spacer"></div>
+    <button class="menu-btn" aria-label="Меню">☰</button>
+  </header>
+
+  <nav class="sidebar">
+    <a href="../index.html">Главная</a>
+    <div class="nav-title">Разделы</div>
+    <a href="01-information.html">1. Информация и кодирование</a>
+    <a href="02-number-systems.html">2. Системы счисления</a>
+    <a href="03-logic.html">3. Алгебра логики</a>
+    <a href="04-architecture.html">4. Архитектура ПК</a>
+    <a href="05-networks.html">5. Компьютерные сети</a>
+    <a href="06-databases.html" class="active">6. Базы данных и SQL</a>
+    <a href="07-spreadsheets.html">7. Электронные таблицы</a>
+    <a href="08-python.html">8. Программирование Python</a>
+    <a href="09-web.html">9. Веб: HTML и CSS</a>
+    <a href="10-ai-economy.html">10. ИИ и цифровая экономика</a>
+  </nav>
+
+  <main class="content">
+    <h1>Базы данных и SQL</h1>
+    <p class="lead">Модели данных, таблицы, ключи, связи и все операторы SQL, которые встречаются в ЕНТ.</p>
+
+    <h2>1. Базы данных и СУБД</h2>
+    <p><strong>База данных (БД)</strong> — организованная совокупность данных. <strong>СУБД</strong> — система управления базами данных (MySQL, SQL Server, PostgreSQL, Access).</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Модель</th><th>Структура</th></tr></thead>
+        <tbody>
+          <tr><td>Реляционная</td><td>таблицы (строки и столбцы)</td></tr>
+          <tr><td>Иерархическая</td><td>дерево</td></tr>
+          <tr><td>Сетевая</td><td>граф</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>2. Таблица, запись, поле</h2>
+    <ul>
+      <li><strong>Запись</strong> — строка таблицы (один объект).</li>
+      <li><strong>Поле</strong> — столбец таблицы (свойство).</li>
+      <li><strong>Тип поля</strong> определяет, какие данные в нём хранятся.</li>
+    </ul>
+    <p>Количество полей = число <strong>столбцов</strong>. Количество записей = число <strong>строк</strong>.</p>
+
+    <h2>3. Ключи</h2>
+    <p><strong>Первичный ключ (PRIMARY KEY)</strong> — поле или набор полей, уникально идентифицирующих запись (например, ID ученика). <strong>Внешний ключ (FOREIGN KEY)</strong> ссылается на первичный ключ другой таблицы.</p>
+
+    <h2>4. Связи между таблицами</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Связь</th><th>Смысл</th></tr></thead>
+        <tbody>
+          <tr><td>Один-к-одному (1:1)</td><td>одной записи соответствует только одна запись другой таблицы</td></tr>
+          <tr><td>Один-ко-многим (1:M)</td><td>одной записи соответствует много записей другой</td></tr>
+          <tr><td>Многие-ко-многим (M:N)</td><td>много записей связано с многими</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>5. Типы данных MySQL</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Тип</th><th>Назначение</th><th>Диапазон/пример</th></tr></thead>
+        <tbody>
+          <tr><td>SMALLINT</td><td>целое</td><td>−32768 … 32767</td></tr>
+          <tr><td>INT</td><td>целое</td><td>≈ ±2,1 млрд</td></tr>
+          <tr><td>VARCHAR(n)</td><td>строка переменной длины</td><td>до n символов</td></tr>
+          <tr><td>DATE</td><td>дата</td><td>2026-12-05</td></tr>
+          <tr><td>DECIMAL</td><td>дробное с фиксированной точкой</td><td>деньги</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>6. SQL: структура запроса</h2>
+    <div class="formula">SELECT поля FROM таблица WHERE условие GROUP BY … HAVING … ORDER BY … LIMIT …</div>
+    <ul>
+      <li><strong>SELECT</strong> — какие столбцы вывести (* — все).</li>
+      <li><strong>FROM</strong> — из какой таблицы.</li>
+      <li><strong>WHERE</strong> — фильтр строк.</li>
+      <li><strong>ORDER BY</strong> — сортировка: ASC (по возрастанию), DESC (по убыванию).</li>
+    </ul>
+
+    <h3>Операторы условий</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Оператор</th><th>Что делает</th><th>Пример</th></tr></thead>
+        <tbody>
+          <tr><td>BETWEEN … AND …</td><td>в диапазоне, границы включены</td><td>WHERE age BETWEEN 10 AND 20</td></tr>
+          <tr><td>LIKE 'А%'</td><td>начинается с А</td><td>WHERE name LIKE 'А%'</td></tr>
+          <tr><td>LIKE '%ов'</td><td>заканчивается на «ов»</td><td>WHERE name LIKE '%ов'</td></tr>
+          <tr><td>NOT LIKE</td><td>не соответствует шаблону</td><td>WHERE name NOT LIKE '%ов'</td></tr>
+          <tr><td>IN (…)</td><td>равно одному из списка</td><td>WHERE city IN ('Алматы','Астана')</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Шаблоны LIKE: <strong>%</strong> — любое число символов, <strong>_</strong> — ровно один символ.</p>
+
+    <h3>Изменение данных</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Команда</th><th>Действие</th></tr></thead>
+        <tbody>
+          <tr><td>INSERT INTO … VALUES …</td><td>добавить запись</td></tr>
+          <tr><td>UPDATE … SET … WHERE …</td><td>изменить записи</td></tr>
+          <tr><td>DELETE FROM … WHERE …</td><td>удалить записи</td></tr>
+          <tr><td>CREATE DATABASE / TABLE</td><td>создать БД/таблицу</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Агрегатные функции</h3>
+    <p>COUNT (количество), SUM (сумма), AVG (среднее), MIN (минимум), MAX (максимум). Пример: SELECT AVG(оценка) FROM ученики;</p>
+
+    <h2>7. Ловушки</h2>
+    <div class="warn">
+      <ul>
+        <li>Поля — это <strong>столбцы</strong>, записи — <strong>строки</strong>.</li>
+        <li>BETWEEN включает границы: BETWEEN 10 AND 20 — это 10 и 20 тоже.</li>
+        <li>DESC — по убыванию, ASC — по возрастанию (по умолчанию ASC).</li>
+        <li>DELETE удаляет <strong>записи</strong>, а не таблицу (для таблицы — DROP).</li>
+        <li>Связь 1:1 — строго один к одному, а не один ко многим.</li>
+      </ul>
+    </div>
+
+    <h2>Мини-тест (15 вопросов)</h2>
+    <div class="quiz">
+      <div class="q" data-correct="2">
+        <p class="qtext">1. Что показывает количество полей в таблице?</p>
+        <div class="opts">
+          <button data-opt>число строк</button>
+          <button data-opt>число записей</button>
+          <button data-opt>число столбцов</button>
+          <button data-opt>число ключей</button>
+        </div>
+        <div class="explain" hidden>Поле — это столбец таблицы.</div>
+      </div>
+
+      <div class="q" data-correct="1">
+        <p class="qtext">2. Что такое первичный ключ?</p>
+        <div class="opts">
+          <button data-opt>первый столбец таблицы</button>
+          <button data-opt>поле, уникально идентифицирующее запись</button>
+          <button data-opt>любое числовое поле</button>
+          <button data-opt>имя таблицы</button>
+        </div>
+        <div class="explain" hidden>PRIMARY KEY уникально определяет каждую запись.</div>
+      </div>
+
+      <div class="q" data-correct="0">
+        <p class="qtext">3. Что определяет тип поля?</p>
+        <div class="opts">
+          <button data-opt>какие данные хранятся в поле</button>
+          <button data-opt>число записей</button>
+          <button data-opt>имя базы данных</button>
+          <button data-opt>размер таблицы</button>
+        </div>
+        <div class="explain" hidden>Тип поля задаёт вид сохраняемых данных.</div>
+      </div>
+
+      <div class="q" data-correct="3">
+        <p class="qtext">4. Связь «один-к-одному» означает…</p>
+        <div class="opts">
+          <button data-opt>одному соответствует много</button>
+          <button data-opt>много соответствует многим</button>
+          <button data-opt>нет связи</button>
+          <button data-opt>одному соответствует только один, и наоборот</button>
+        </div>
+        <div class="explain" hidden>1:1 — строго взаимно однозначная связь.</div>
+      </div>
+
+      <div class="q" data-correct="1">
+        <p class="qtext">5. Связь «один-ко-многим» означает…</p>
+        <div class="opts">
+          <button data-opt>одному соответствует только один</button>
+          <button data-opt>одному соответствует много записей</button>
+          <button data-opt>много соответствует многим</button>
+          <button data-opt>поля не связаны</button>
+        </div>
+        <div class="explain" hidden>1:M — одной записи соответствует много.</div>
+      </div>
+
+      <div class="q" data-correct="2">
+        <p class="qtext">6. Что вернёт условие WHERE age BETWEEN 10 AND 20?</p>
+        <div class="opts">
+          <button data-opt>только 10 и 20</button>
+          <button data-opt>строго больше 10 и меньше 20</button>
+          <button data-opt>от 10 до 20 включительно</button>
+          <button data-opt>все, кроме 10 и 20</button>
+        </div>
+        <div class="explain" hidden>BETWEEN включает обе границы.</div>
+      </div>
+
+      <div class="q" data-correct="0">
+        <p class="qtext">7. Что означает шаблон LIKE 'А%'?</p>
+        <div class="opts">
+          <button data-opt>начинается с «А»</button>
+          <button data-opt>заканчивается на «А»</button>
+          <button data-opt>содержит «А» в середине</button>
+          <button data-opt>равно «А»</button>
+        </div>
+        <div class="explain" hidden>% — любое число символов после «А».</div>
+      </div>
+
+      <div class="q" data-correct="3">
+        <p class="qtext">8. Что означает NOT LIKE '%ов'?</p>
+        <div class="opts">
+          <button data-opt>начинается на «ов»</button>
+          <button data-opt>содержит «ов»</button>
+          <button data-opt>равно «ов»</button>
+          <button data-opt>не заканчивается на «ов»</button>
+        </div>
+        <div class="explain" hidden>NOT LIKE отрицает шаблон «заканчивается на ов».</div>
+      </div>
+
+      <div class="q" data-correct="1">
+        <p class="qtext">9. Что делает оператор IN (5, 10, 15)?</p>
+        <div class="opts">
+          <button data-opt>складывает значения</button>
+          <button data-opt>проверяет равенство одному из списка</button>
+          <button data-opt>сортирует по возрастанию</button>
+          <button data-opt>удаляет значения</button>
+        </div>
+        <div class="explain" hidden>IN проверяет вхождение в список.</div>
+      </div>
+
+      <div class="q" data-correct="2">
+        <p class="qtext">10. Что означает ORDER BY … DESC?</p>
+        <div class="opts">
+          <button data-opt>сортировку по возрастанию</button>
+          <button data-opt>удаление дублей</button>
+          <button data-opt>сортировку по убыванию</button>
+          <button data-opt>группировку</button>
+        </div>
+        <div class="explain" hidden>DESC — descending, по убыванию.</div>
+      </div>
+
+      <div class="q" data-correct="0">
+        <p class="qtext">11. Какая команда удаляет записи из таблицы?</p>
+        <div class="opts">
+          <button data-opt>DELETE</button>
+          <button data-opt>SELECT</button>
+          <button data-opt>UPDATE</button>
+          <button data-opt>INSERT</button>
+        </div>
+        <div class="explain" hidden>DELETE FROM … WHERE … удаляет записи.</div>
+      </div>
+
+      <div class="q" data-correct="1">
+        <p class="qtext">12. Какая команда изменяет существующие записи?</p>
+        <div class="opts">
+          <button data-opt>DELETE</button>
+          <button data-opt>UPDATE</button>
+          <button data-opt>SELECT</button>
+          <button data-opt>CREATE</button>
+        </div>
+        <div class="explain" hidden>UPDATE … SET … WHERE … изменяет записи.</div>
+      </div>
+
+      <div class="q" data-correct="2">
+        <p class="qtext">13. Какой диапазон у типа SMALLINT?</p>
+        <div class="opts">
+          <button data-opt>0 … 255</button>
+          <button data-opt>−128 … 127</button>
+          <button data-opt>−32768 … 32767</button>
+          <button data-opt>−2,1 млрд … 2,1 млрд</button>
+        </div>
+        <div class="explain" hidden>SMALLINT — 16-битное целое.</div>
+      </div>
+
+      <div class="q" data-correct="3">
+        <p class="qtext">14. Для чего используется VARCHAR?</p>
+        <div class="opts">
+          <button data-opt>для даты</button>
+          <button data-opt>для денег</button>
+          <button data-opt>для целых чисел</button>
+          <button data-opt>для строк переменной длины</button>
+        </div>
+        <div class="explain" hidden>VARCHAR хранит строки переменной длины.</div>
+      </div>
+
+      <div class="q" data-correct="0">
+        <p class="qtext">15. Какая модель данных представляет данные в виде таблиц?</p>
+        <div class="opts">
+          <button data-opt>реляционная</button>
+          <button data-opt>иерархическая</button>
+          <button data-opt>сетевая</button>
+          <button data-opt>объектная</button>
+        </div>
+        <div class="explain" hidden>Реляционная модель — таблицы.</div>
+      </div>
+    </div>
+
+    <div class="pager">
+      <a href="05-networks.html">← Компьютерные сети</a>
+      <a href="07-spreadsheets.html">Электронные таблицы →</a>
+    </div>
+  </main>
+
+  <footer class="site">Учебные материалы для подготовки к ЕНТ по информатике.</footer>
+  <script src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Компьютерные сети — ЕНТ Информатика</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">ЕНТ <span>Информатика</span></a>
+    <div class="spacer"></div>
+    <button class="menu-btn" aria-label="Меню">☰</button>
+  </header>
+
+  <nav class="sidebar">
+    <a href="../index.html">Главная</a>
+    <div class="nav-title">Разделы</div>
+    <a href="01-information.html">1. Информация и кодирование</a>
+    <a href="02-number-systems.html">2. Системы счисления</a>
+    <a href="03-logic.html">3. Алгебра логики</a>
+    <a href="04-architecture.html">4. Архитектура ПК</a>
+    <a href="05-networks.html" class="active">5. Компьютерные сети</a>
+    <a href="06-databases.html">6. Базы данных и SQL</a>
+    <a href="07-spreadsheets.html">7. Электронные таблицы</a>
+    <a href="08-python.html">8. Программирование Python</a>
+    <a href="09-web.html">9. Веб: HTML и CSS</a>
+    <a href="10-ai-economy.html">10. ИИ и цифровая экономика</a>
+  </nav>
+
+  <main class="content">
+    <h1>Компьютерные сети</h1>
+    <p class="lead">Виды сетей, топологии, сетевое оборудование, IP-адресация и протоколы — всё для заданий ЕНТ.</p>
+
+    <h2>1. Что такое компьютерная сеть</h2>
+    <p><strong>Компьютерная сеть</strong> — совокупность устройств, соединённых каналами связи для обмена данными и совместного использования ресурсов.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Тип</th><th>Размер</th><th>Пример</th></tr></thead>
+        <tbody>
+          <tr><td>LAN (локальная)</td><td>комната, здание</td><td>школьный кабинет</td></tr>
+          <tr><td>MAN (городская)</td><td>город</td><td>городская сеть</td></tr>
+          <tr><td>WAN (глобальная)</td><td>страна, мир</td><td>Интернет</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>По организации: <strong>клиент-сервер</strong> (есть главный сервер) и <strong>одноранговая</strong> (peer-to-peer, все равны).</p>
+
+    <h2>2. Топологии</h2>
+    <ul>
+      <li><strong>Шина</strong> — общий кабель; дёшево, но обрыв кабеля ломает всю сеть.</li>
+      <li><strong>Звезда</strong> — все устройства подключены к одному коммутатору; надёжно, но много кабеля.</li>
+      <li><strong>Кольцо</strong> — устройства в замкнутом кольце; данные идут в одном направлении.</li>
+      <li><strong>Дерево</strong> — иерархия (несколько звёзд).</li>
+    </ul>
+
+    <h2>3. Сетевое оборудование</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Устройство</th><th>Назначение</th></tr></thead>
+        <tbody>
+          <tr><td>Сетевая карта (адаптер)</td><td>подключает устройство к сети</td></tr>
+          <tr><td>Хаб (концентратор)</td><td>простейшее устройство, повторяет сигнал на все порты</td></tr>
+          <tr><td>Коммутатор (switch)</td><td>передаёт кадр конкретному устройству по MAC-адресу</td></tr>
+          <tr><td>Маршрутизатор (router)</td><td>соединяет сети и выбирает маршрут по IP</td></tr>
+          <tr><td>Модем</td><td>модулирует/демодулирует сигнал для линии связи</td></tr>
+          <tr><td>Повторитель (repeater)</td><td>усиливает сигнал</td></tr>
+          <tr><td>Шлюз (gateway)</td><td>соединяет сети с разными протоколами</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>4. IP-адресация</h2>
+    <p><strong>IPv4</strong> — 32 бита, записывается четырьмя числами 0–255 (например, 192.168.1.5). <strong>MAC-адрес</strong> — уникальный адрес сетевой карты.</p>
+    <p><strong>Маска подсети</strong> показывает, сколько бит отведено под сеть. Запись <strong>/29</strong> означает 29 бит сети и 3 бита хоста.</p>
+    <ul>
+      <li>Всего адресов: 2³ = <strong>8</strong>.</li>
+      <li>Из них 2 служебных (адрес сети и широковещательный), пригодных для устройств: <strong>6</strong>.</li>
+      <li>Маска /29: <strong>255.255.255.248</strong>.</li>
+    </ul>
+    <p>Пример: 192.168.1.5/29 → сеть 192.168.1.0, широковещательный 192.168.1.7, устройства 192.168.1.1–192.168.1.6.</p>
+
+    <h2>5. Протоколы и службы</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Протокол</th><th>Назначение</th></tr></thead>
+        <tbody>
+          <tr><td>TCP/IP</td><td>базовый стек передачи данных в Интернете</td></tr>
+          <tr><td>HTTP / HTTPS</td><td>передача веб-страниц (HTTPS — с шифрованием)</td></tr>
+          <tr><td>FTP</td><td>передача файлов</td></tr>
+          <tr><td>DNS</td><td>преобразование доменных имён в IP-адреса</td></tr>
+          <tr><td>DHCP</td><td>автоматическая выдача IP-адресов</td></tr>
+          <tr><td>SMTP</td><td>отправка электронной почты</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Пропускная способность</strong> канала измеряется в битах в секунду (бит/с, Кбит/с, Мбит/с) и показывает, сколько данных передаётся за секунду.</p>
+
+    <h2>6. Ловушки</h2>
+    <div class="warn">
+      <ul>
+        <li>Хаб передаёт всем, коммутатор — конкретному устройству, маршрутизатор — между сетями.</li>
+        <li>В подсети /29 всего 8 адресов, но <strong>пригодных 6</strong> (минус сеть и broadcast).</li>
+        <li>DNS — это имена → IP, а не наоборот.</li>
+        <li>Пропускная способность — в <strong>битах</strong> в секунду, а не в байтах.</li>
+        <li>LAN — локальная, WAN — глобальная (Интернет).</li>
+      </ul>
+    </div>
+
+    <h2>Мини-тест (12 вопросов)</h2>
+    <div class="quiz">
+      <div class="q" data-correct="1">
+        <p class="qtext">1. Какое устройство является простейшим для объединения компьютеров в сеть?</p>
+        <div class="opts">
+          <button data-opt>маршрутизатор</button>
+          <button data-opt>хаб (концентратор)</button>
+          <button data-opt>модем</button>
+          <button data-opt>шлюз</button>
+        </div>
+        <div class="explain" hidden>Хаб — простейшее сетевое устройство.</div>
+      </div>
+
+      <div class="q" data-correct="2">
+        <p class="qtext">2. Какое устройство соединяет разные сети и выбирает маршрут?</p>
+        <div class="opts">
+          <button data-opt>хаб</button>
+          <button data-opt>коммутатор</button>
+          <button data-opt>маршрутизатор</button>
+          <button data-opt>повторитель</button>
+        </div>
+        <div class="explain" hidden>Маршрутизатор (router) соединяет сети по IP.</div>
+      </div>
+
+      <div class="q" data-correct="0">
+        <p class="qtext">3. Топология, где все устройства подключены к одному центру, — это…</p>
+        <div class="opts">
+          <button data-opt>звезда</button>
+          <button data-opt>шина</button>
+          <button data-opt>кольцо</button>
+          <button data-opt>дерево</button>
+        </div>
+        <div class="explain" hidden>Звезда — все к одному коммутатору/хабу.</div>
+      </div>
+
+      <div class="q" data-correct="2">
+        <p class="qtext">4. LAN — это…</p>
+        <div class="opts">
+          <button data-opt>глобальная сеть</button>
+          <button data-opt>городская сеть</button>
+          <button data-opt>локальная сеть</button>
+          <button data-opt>почтовая служба</button>
+        </div>
+        <div class="explain" hidden>LAN — Local Area Network, локальная сеть.</div>
+      </div>
+
+      <div class="q" data-correct="1">
+        <p class="qtext">5. WAN — это…</p>
+        <div class="opts">
+          <button data-opt>локальная сеть</button>
+          <button data-opt>глобальная сеть</button>
+          <button data-opt>городская сеть</button>
+          <button data-opt>домашняя сеть</button>
+        </div>
+        <div class="explain" hidden>WAN — Wide Area Network, глобальная сеть.</div>
+      </div>
+
+      <div class="q" data-correct="3">
+        <p class="qtext">6. Сколько всего адресов в подсети /29?</p>
+        <div class="opts">
+          <button data-opt>2</button>
+          <button data-opt>4</button>
+          <button data-opt>6</button>
+          <button data-opt>8</button>
+        </div>
+        <div class="explain" hidden>3 бита хоста → 2³ = 8 адресов.</div>
+      </div>
+
+      <div class="q" data-correct="2">
+        <p class="qtext">7. Какая маска соответствует /29?</p>
+        <div class="opts">
+          <button data-opt>255.255.255.0</button>
+          <button data-opt>255.255.255.240</button>
+          <button data-opt>255.255.255.248</button>
+          <button data-opt>255.255.255.252</button>
+        </div>
+        <div class="explain" hidden>29 бит → последний байт 11111000 = 248.</div>
+      </div>
+
+      <div class="q" data-correct="0">
+        <p class="qtext">8. Какой протокол служит для передачи веб-страниц?</p>
+        <div class="opts">
+          <button data-opt>HTTP</button>
+          <button data-opt>FTP</button>
+          <button data-opt>SMTP</button>
+          <button data-opt>DHCP</button>
+        </div>
+        <div class="explain" hidden>HTTP/HTTPS — передача веб-страниц.</div>
+      </div>
+
+      <div class="q" data-correct="1">
+        <p class="qtext">9. Что делает DNS?</p>
+        <div class="opts">
+          <button data-opt>выдаёт IP-адреса автоматически</button>
+          <button data-opt>преобразует доменные имена в IP-адреса</button>
+          <button data-opt>передаёт файлы</button>
+          <button data-opt>шифрует трафик</button>
+        </div>
+        <div class="explain" hidden>DNS — система доменных имён.</div>
+      </div>
+
+      <div class="q" data-correct="3">
+        <p class="qtext">10. Какой протокол служит для передачи файлов?</p>
+        <div class="opts">
+          <button data-opt>HTTP</button>
+          <button data-opt>DNS</button>
+          <button data-opt>SMTP</button>
+          <button data-opt>FTP</button>
+        </div>
+        <div class="explain" hidden>FTP — File Transfer Protocol.</div>
+      </div>
+
+      <div class="q" data-correct="2">
+        <p class="qtext">11. По какому адресу коммутатор передаёт кадр конкретному устройству?</p>
+        <div class="opts">
+          <button data-opt>по IP</button>
+          <button data-opt>по доменному имени</button>
+          <button data-opt>по MAC-адресу</button>
+          <button data-opt>по порту TCP</button>
+        </div>
+        <div class="explain" hidden>Коммутатор работает с MAC-адресами.</div>
+      </div>
+
+      <div class="q" data-correct="1">
+        <p class="qtext">12. В чём измеряется пропускная способность канала?</p>
+        <div class="opts">
+          <button data-opt>в байтах</button>
+          <button data-opt>в битах в секунду</button>
+          <button data-opt>в герцах</button>
+          <button data-opt>в пикселях</button>
+        </div>
+        <div class="explain" hidden>Пропускная способность — бит/с.</div>
+      </div>
+    </div>
+
+    <div class="pager">
+      <a href="04-architecture.html">← Архитектура ПК</a>
+      <a href="06-databases.html">Базы данных и SQL →</a>
+    </div>
+  </main>
+
+  <footer class="site">Учебные материалы для подготовки к ЕНТ по информатике.</footer>
+  <script src="../app.js"></script>
+</body>
+</html>
